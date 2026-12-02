@@ -1,0 +1,7 @@
+# RStudio / R temporary files
+.Rhistory
+.RData
+.Rproj.user/
+
+# Word lock files created while a .docx is open
+~$*
