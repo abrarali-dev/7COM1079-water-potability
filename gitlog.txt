@@ -1,0 +1,77 @@
+commit 4b3be17d0cab7342643ed32153df28b5830ee9ed
+Author: Usama Farooq <usamafarooqx6@gmail.com>
+Date:   Mon Dec 14 00:04:13 2026 +0500
+
+    add group evaluation and fix cover page
+
+ 7COM1079_Final_report_water_potability.docx | Bin 304874 -> 305411 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 9445cd210e5f9616471cf76dd248e59918f24b30
+Author: Muhammad Talha <Talhamanzoor23102003@gmail.com>
+Date:   Sun Dec 13 19:40:23 2026 +0500
+
+    Add pH summary output to Analysis.R, sync Appendix A, and add README
+
+ 7COM1079_Final_report_water_potability.docx | Bin 304752 -> 304874 bytes
+ Analysis.R                                  |   6 ++++++
+ README.md                                   |  23 +++++++++++++++++++++++
+ 3 files changed, 29 insertions(+)
+
+commit e6ca8d11ccf8003225ce971174fe71c5d50961a9
+Author: Muhammad Talha <Talhamanzoor23102003@gmail.com>
+Date:   Sun Dec 13 19:27:36 2026 +0500
+
+    Fix Appendix A placement in report and refine sections 1.2 and 6
+
+ 7COM1079_Final_report_water_potability.docx | Bin 308389 -> 304752 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit b091f8648bc899f156b199df427d6fce1c841c60
+Author: Abrar Ali <abrar.ali2780@gmail.com>
+Date:   Sun Dec 13 02:35:00 2026 +0000
+
+    add Murtaza's new figures, updated Appendix A and Kaggle access date
+
+ 7COM1079_Final_report_water_potability.docx | Bin 315215 -> 308389 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 98d050a624811a0b5f20324360347a3c8f1ecedf
+Merge: 8f64352 6249707
+Author: Abrar Ali <abrar.ali2780@gmail.com>
+Date:   Sun Dec 13 01:36:46 2026 +0000
+
+    Merge branch 'main' of https://github.com/abrarali-dev/7COM1079-water-potability
+
+commit 8f64352a56c1757f3c94d5dbda88f2d78d5a7b9c
+Author: Abrar Ali <abrar.ali2780@gmail.com>
+Date:   Sun Dec 13 01:26:45 2026 +0000
+
+    add draft report with cover page and group details
+
+ 7COM1079_Final_report_water_potability.docx | Bin 0 -> 315215 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 6249707ef888e22b2a95bd548c420c27ba552e60
+Author: Murtaza Ahmed Khan <mk25ajn@herts.ac.uk>
+Date:   Sun Dec 13 01:15:19 2026 +0000
+
+    Report missing pH %, colour-blind-safe plot colours and larger fonts, clearer comments; add log and figures
+
+ Analysis.R                                 |  58 +++++++----
+ Figure1_proportion_potable_by_ph_group.png | Bin 0 -> 161664 bytes
+ Figure2_histogram_ph.png                   | Bin 0 -> 145554 bytes
+ Rscript.log                                | 151 +++++++++++++++++++++++++++++
+ Water-potability.Rproj                     |  13 +++
+ 5 files changed, 205 insertions(+), 17 deletions(-)
+
+commit e93ef6daf3287a307080cb2ec3c4cb94ce356383
+Author: Abrar Ali <abrar.ali2780@gmail.com>
+Date:   Wed Dec 2 04:30:39 2026 +0000
+
+    Add water potability dataset, analysis script and project setup
+
+ .gitignore           |    7 +
+ Analysis.R           |  126 ++
+ water_potability.csv | 3277 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 3410 insertions(+)
