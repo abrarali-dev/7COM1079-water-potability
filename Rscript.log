@@ -1,0 +1,151 @@
+
+> # =============================================================================
+> # 7COM1079 Team Research and Development Project - Analysis.R
+> #  .... [TRUNCATED] 
+
+> # ---- 1. Load data ------------------------------------------------------------
+> water <- read_csv("water_potability.csv", show_col_types = FALSE)
+indexing water_potability.csv [==================================] 46.58GB/s, eta:  0s                                                                                      
+> cat("Rows and columns in raw data:", dim(water), "\n")
+Rows and columns in raw data: 3276 10 
+
+> cat("Missing values per column:\n")
+Missing values per column:
+
+> print(colSums(is.na(water)))
+             ph        Hardness          Solids     Chloramines         Sulfate 
+            491               0               0               0             781 
+   Conductivity  Organic_carbon Trihalomethanes       Turbidity      Potability 
+              0               0             162               0               0 
+
+> # Report how much of the pH column is missing, since those rows are excluded.
+> n_total      <- nrow(water)
+
+> n_missing_ph <- sum(is.na(water$ph))
+
+> cat("\nMissing pH values:", n_missing_ph, "of", n_total,
++     paste0("(", round(n_missing_ph / n_total * 100, 1), "%)"),
++     "- these samples are ..." ... [TRUNCATED] 
+
+Missing pH values: 491 of 3276 (15%) - these samples are excluded from the analysis.
+
+> # ---- 2. Prepare data ---------------------------------------------------------
+> # A sample without a pH reading can't be placed in either group,  .... [TRUNCATED] 
+
+> cat("\nSamples analysed (pH recorded):", nrow(water_ph), "\n")
+
+Samples analysed (pH recorded): 2785 
+
+> # ---- 3. Contingency table (required supplementary table) --------------------
+> # Count how many samples fall in each combination of pH group and  .... [TRUNCATED] 
+
+> cat("\nContingency table (counts):\n")
+
+Contingency table (counts):
+
+> print(addmargins(cont_table))
+                 Potability
+pH group          Potable Not potable  Sum
+  Within 6.5-8.5      583         745 1328
+  Outside 6.5-8.5     518         939 1457
+  Sum                1101        1684 2785
+
+> # Divide each row by its total to get the share of each pH group that is potable.
+> cat("\nRow proportions (share of each pH group that is potable): ..." ... [TRUNCATED] 
+
+Row proportions (share of each pH group that is potable):
+
+> print(round(prop.table(cont_table, margin = 1), 3))
+                 Potability
+pH group          Potable Not potable
+  Within 6.5-8.5    0.439       0.561
+  Outside 6.5-8.5   0.356       0.644
+
+> # ---- 4. Main plot: proportion potable by pH group ----------------------------
+> # One row per pH group: group size, number potable, and proportio .... [TRUNCATED] 
+
+> print(summary_tbl)
+# A tibble: 2 × 4
+  ph_group            n n_potable prop_potable
+  <fct>           <int>     <int>        <dbl>
+1 Within 6.5-8.5   1328       583        0.439
+2 Outside 6.5-8.5  1457       518        0.356
+
+> # Colour-blind-safe colours (Okabe-Ito palette): green = within range,
+> # orange = outside range.
+> group_colours <- c("Within 6.5-8.5" = "#009E73" .... [TRUNCATED] 
+
+> main_plot <- ggplot(summary_tbl,
++                     aes(x = ph_group, y = prop_potable, fill = ph_group)) +
++   geom_col(width = 0.6, colour = "b ..." ... [TRUNCATED] 
+
+> ggsave("Figure1_proportion_potable_by_ph_group.png", main_plot,
++        width = 8, height = 6, dpi = 300)
+
+> # ---- 5. Additional plot: distribution of pH ---------------------------------
+> # Histogram of pH with a normal curve on top. The dashed lines mar .... [TRUNCATED] 
+
+> ph_sd   <- sd(water_ph$ph)
+
+> bin_w   <- 0.5
+
+> hist_plot <- ggplot(water_ph, aes(x = ph)) +
++   geom_histogram(binwidth = bin_w, boundary = 0,
++                  fill = "grey80", colour = "black" .... [TRUNCATED] 
+
+> ggsave("Figure2_histogram_ph.png", hist_plot,
++        width = 8, height = 6, dpi = 300)
+
+> # ---- 6. Hypothesis test ------------------------------------------------------
+> # H0: the proportion of potable samples is the same in both pH gr .... [TRUNCATED] 
+
+> print(chi_result)
+
+	Pearson's Chi-squared test with Yates' continuity correction
+
+data:  cont_table
+X-squared = 19.907, df = 1, p-value = 8.13e-06
+
+
+> # The test is only reliable if every expected count is above 5.
+> cat("Expected counts (all should be > 5):\n")
+Expected counts (all should be > 5):
+
+> print(round(chi_result$expected, 1))
+                 Potability
+pH group          Potable Not potable
+  Within 6.5-8.5      525         803
+  Outside 6.5-8.5     576         881
+
+> # Effect size: phi = sqrt(chi-squared / n), using the uncorrected statistic.
+> phi <- unname(sqrt(chisq.test(cont_table, correct = FALSE)$statistic  .... [TRUNCATED] 
+
+> cat("Effect size (phi):", round(phi, 3), "\n\n")
+Effect size (phi): 0.085 
+
+
+> # The same test written as a two-proportion comparison. It gives an identical
+> # p-value and adds a 95% confidence interval for the difference
+> #  .... [TRUNCATED] 
+
+> print(prop_result)
+
+	2-sample test for equality of proportions with continuity correction
+
+data:  summary_tbl$n_potable out of summary_tbl$n
+X-squared = 19.907, df = 1, p-value = 8.13e-06
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.04647755 0.12048440
+sample estimates:
+   prop 1    prop 2 
+0.4390060 0.3555251 
+
+
+> alpha <- 0.05
+
+> if (chi_result$p.value < alpha) {
++   cat("Decision: p <", alpha, "- reject H0.\n")
++ } else {
++   cat("Decision: p >=", alpha, "- do not reject H0. ..." ... [TRUNCATED] 
+Decision: p < 0.05 - reject H0.
