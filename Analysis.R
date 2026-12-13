@@ -96,6 +96,12 @@ ggsave("Figure1_proportion_potable_by_ph_group.png", main_plot,
 # 8.5, so you can see how many samples fall outside the recommended range.
 ph_mean <- mean(water_ph$ph)
 ph_sd   <- sd(water_ph$ph)
+n_below <- sum(water_ph$ph < 6.5)
+n_above <- sum(water_ph$ph > 8.5)
+cat("\npH summary: mean =", round(ph_mean, 2),
+    "| SD =", round(ph_sd, 2), "\n")
+cat("Outside 6.5-8.5:", n_below, "below 6.5,", n_above, "above 8.5",
+    paste0("(", round((n_below + n_above) / nrow(water_ph) * 100, 1), "%)\n"))
 bin_w   <- 0.5
 
 hist_plot <- ggplot(water_ph, aes(x = ph)) +
